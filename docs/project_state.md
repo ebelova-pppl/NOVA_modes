@@ -1,12 +1,199 @@
 # NOVA mode classifier: current project state
 
-Updated November 19, 2026. Selection counts below retain their October 10/26/29
+Updated December 2, 2026. Selection counts below retain their October 10/26/29
 snapshot dates; November 16–17 checks NOVA-C density outputs and implements
 the surrogate HDF5 export and continuum restoration using the confirmed NOVA density prescription. The complete
 prior chronology is preserved locally and in Git history as described in
 [research records and recovery](research_archive.md).
 
 ## Purpose and current workflow
+
+December 2 Q62 n=5..6 review retrieval: the archived human review contains
+13 n=5 and 36 n=6 modes. Added path-only viewer lists under
+`audits/e205057_n9_20261130/`: `q62_n5_n6_review.csv` (all 49) and
+`q62_n5_n6_upper_review.csv` (N5/2465; N6/1608, /2104, /2452, /2594).
+These five come from the same historical first-two-gate-surviving,
+upper-crossing-amplitude >0.3 shortlist used for the lower-n retrieval.
+All five live mode/continuum fingerprints match the archive, and freshly
+computed upper crossings match the listed radii to <1e-10: 0.367772,
+0.211126, 0.291981, 0.860898 and 0.481271, respectively. All 49 viewer paths
+resolve. No new morphology assessment, physical labels or input changes.
+
+December 2 Q62 lower-n review retrieval: the complete August human review
+included 67 modes at n=1..4 (20, 12, 26, 9), while the separately adjudicated
+11-mode smooth-crossing family contained only n=9 and 10. Added path-only
+viewer manifests `q62_n1_n4_review.csv` (all 67) and
+`q62_low_n_upper_review.csv` (N1/1710, N3/1756, N4/1994 and /2000), under
+`audits/e205057_n9_20261130/`. The four-mode list comes from the archived
+first-two-gate survivors with upper-crossing amplitude >0.3, not a new
+smoothness assessment. Historical user notes identify n=3 as the
+resonance-like exception. All 67 paths exist; the four selected modes and
+continua load. N3/N4 match archived input fingerprints; N1/1710 does not,
+so its historical measurements are not treated as current. No labels or
+production inputs changed.
+
+December 2 Q62 TRANSP snapshot identified: live
+`nstxuG121123Q62/transp.dat` names run `121123Q62` and time `11.8747` in both
+scalar and profile headers. The matching `get_transpW.py` requests
+`11.87473965`, and the saved `buf` extraction log repeats that command,
+confirms the selected time in seconds, and records source run path
+`/p/transparch/result/NSTX/06/121123Q62`. Use run 121123Q62 at approximately
+11.87474 s for the planned superNOVA comparison. This is a read-only metadata
+check; source-archive availability was not checked and no extraction rerun.
+
+December 2 Q62 comparison viewer list: at the user's request, extracted the
+nine n=9 modes from the August 23 user-reviewed smooth-crossing family into
+`audits/e205057_n9_20261130/q62_n9_smooth_crossings.csv`. The manifest contains
+relative paths only, without carrying historical labels into the viewer.
+All nine live DiTw modes and their continuum load successfully through the
+shared viewer/loader path. This is retrieval of the earlier examples for
+the planned superNOVA comparison, not a new morphology review or relabeling.
+
+November 30 planned superNOVA comparison: the user reports that Pablo will
+run superNOVA for G121123Q62 and the original A01 case (interpreted here as
+E205057A01t030). Results are pending. Compare corresponding frequencies and
+signed harmonics, especially whether the substantial-amplitude smooth upper
+crossings recur. Record equilibrium, density, n, radial grid, harmonic range
+and frequency/radius conventions so differences can be interpreted; compare
+superNOVA's own continuum as well if available. Preserve existing NOVA modes
+and datcon files and keep comparison outputs separate. The cause remains
+unresolved; no new rule, label or production-selection change is justified
+by the planned runs alone.
+
+November 30 E205042A01t020 other-n follow-up: the user accepted N2/5510 as a
+useful resonance-like example and requested smooth upper-crossing cases in
+the same shot. Verified all 122 TAE/mixed input fingerprints and recomputed
+crossings for all 78 modes with upper crossings. Visually inspected 46 modes,
+including all 21 with rejecting upper windows. Clear smooth weak inner-tail
+crossings occur in N7/3925 (r=0.353667), N8/4424 (0.400671), N9/4761
+(0.441450), and N9/4982 (0.448969). Their pointwise W/max(W) is only
+0.125–0.623%, versus 38.97% at 5510's crossing; all four pass the crossing
+window directly. Their upper branches rise locally. The rejecting upper
+windows show sharp/oscillatory structure; no clean substantial-amplitude
+smooth crossing analogous to E205057A01t030 was found in this inspection.
+This is a TAE-side diagnostic, not an EAE review or physical relabeling.
+Plots, per-mode observations, native measurements and integrity checks are in
+`research_archive/e205042_other_n_20261130/`; the
+[audit](../audits/e205057_n9_20261130/reversed_q_comparisons.md#e205042a01t020-upper-crossings-at-other-n)
+records scope and limitations. All ten original datcon files and other inputs
+are unchanged; rules and production selections remain unchanged.
+
+November 30 cleaner reversed-q counterexamples: following the user's concern
+about E205016's wavy upper boundary, found and visually inspected two n=2
+examples on broad, strictly rising native upper-continuum segments:
+E205045A01t027/N2/8784 crosses at r=0.354393 (q_min=2.64200 at r=0.505),
+and E205042A01t020/N2/5510 at r=0.473636 (q_min=4.66041 at r=0.530).
+Both have localized sharp harmonic changes/spikes within one grid interval
+of the crossing; 5510 is the stronger visual example. The first fires only
+the crossing-window gate, the second also the crossing-tail gate. A third,
+especially smooth-continuum n=1 example is E205052A01t035/N1/9044.
+Fresh q-profile validation, matching production-v13 input fingerprints,
+recomputed crossings, raw/processed local agreement and source-integrity
+checks passed. These observations show that reversed q alone does not imply
+absence of upper-crossing spikes; the original smooth response remains
+unexplained. Three-page plots, native samples and the candidate search trail
+are in `research_archive/reversed_q_spike_counterexamples_20261130/`; see the
+[follow-up audit](../audits/e205057_n9_20261130/reversed_q_comparisons.md#follow-up-cleaner-spike-counterexamples).
+Original datcon files, modes, rules and labels are unchanged.
+
+November 30 local-flatness hypothesis: following the user's clarification,
+measured local upper-continuum slope and frequency excursion, rather than
+proximity to an extremum, for all ten original E205057/N9 modes and four
+comparison modes. Seven original smooth modes cross rising sections with
+6.3–7.1% frequency excursion over r_cross +/-0.01; some crossings of 1359,
+1378 and 1549 are flatter. In particular, 1617/1699 have normalized slopes
++4.17/+3.72; centered gradients and five-point fits confirm the rise. The
+flatter E204118/5345 crossing has a 1.03% excursion. All 61 upper crossings
+and 23 rejecting inner crossings are recorded. Raw/processed inner profiles
+agree exactly; the basis-matched N9 reconstruction changes the secant slopes
+by at most 2.08e-8 at the original crossing positions. Local flatness is
+therefore not shared by all smooth examples; a causal relation remains open.
+Plots and measurements are in `research_archive/upper_crossing_slopes_20261130/`;
+the [audit](../audits/e205057_n9_20261130/continuum_flatness.md) documents definitions
+and limits. Inputs, gates, labels and production selections are unchanged.
+
+November 30 additional reversed-q examples: freshly verified E204118F01t035
+(q0=3.72260, q_min=2.68667 at r=0.580) and E205016A01t017
+(q0=2.08965, q_min=1.66867 at r=0.245). Their 44 and 31 primary crossing-window
+rejections all match installed production-v13 input fingerprints. All 44
+in the first case are upper-only; the second has 10 upper-only and 21 with
+rejecting lower crossings. A non-blind four-mode first look finds smooth
+upper crossings for E204118/N9/5345 and /6213 at r~0.309–0.376, far inside
+q_min, and sharp crossing-region structures for E205016/N2/1525 and N6/1537.
+This establishes additional examples and contrasts, not a causal q-profile
+connection or whole-shot verdict. Full upper-crossing viewer manifests,
+four-mode PDF, q-profile comparison, and provenance are in
+`research_archive/reversed_q_comparisons_20261130/`; the
+[audit](../audits/e205057_n9_20261130/reversed_q_comparisons.md) records scope
+and selection. Original datcon files, modes, rules and labels are unchanged.
+
+November 30 q-profile follow-up: E205057A01t030 and G121123Q62 both have
+reversed-shear mapped q profiles. E205057 has estimated q(0)=3.97976 and
+sampled q_min=3.02748 at r=sqrt(psi_N)=0.565; Q62 has q(0)=2.86065 and
+q_min=2.10255 at r=0.300. Each decreases monotonically to its minimum and
+increases afterward. Shared equilibrium loading verifies the mapped copies;
+the reported radius is poloidal-flux based, unlike qprofile.txt's toroidal
+flux column in the inspected continuum source. Plot, samples, and source
+hashes are in `research_archive/e205057_other_n_20261130/q_comparison/`;
+the [audit](../audits/e205057_n9_20261130/other_n_review.md) records methods.
+This establishes the shared profile shape, not a cause of the smooth
+upper-continuum crossings. Inputs and selections remain unchanged.
+
+November 30 other-n review: inspected signed structures and native-grid
+crossing zooms for all 87 primary `BAD_CONT_CROSS_WINDOW` rejections outside
+n=9 in E205057A01t030. Analogous smooth rejecting crossings occur at n=2..8
+and n=10; n=1's three cases show sharp features. All 245 recorded crossings
+in this subset are upper-boundary crossings. Twenty-one modes pass K<0.1
+at every rejecting crossing but fail the exception's A_cross<0.2 requirement;
+none fires another enabled gate. This numerical subset is not a physical
+acceptance count. Other modes include rapid oscillations or localized
+crossing features; 36/87 additionally fire the crossing-tail gate.
+The archived August 23/27 Q62 notes confirm the earlier similar observation,
+without establishing the same cause here. All 87 fingerprints match installed
+production-v13 evidence; original datcon files and modes are unchanged.
+Eight-example and complete 25-sheet PDFs, viewer lists, and measurements
+are in `research_archive/e205057_other_n_20261130/`. See the
+[review and per-mode observations](../audits/e205057_n9_20261130/other_n_review.md).
+No labels, rules, overrides, or production selections changed. Next scientific
+step remains matched solver/continuum evidence for the unexplained response.
+
+November 30 follow-up: the user reviewed all ten E205057A01t030/N9 TAE-side
+candidates as smooth enough to be physical despite upper-continuum crossings
+without resonant-like spikes, and authorized a separate continuum calculation.
+Flux job 2575763 completed original/rebuilt baseline controls at m=-3..108
+and a new m=-2..151 calculation, based on the active N9 header (saved m=0..149).
+The case binary had capacity 125; an isolated 154-harmonic build passed controls
+to <6.3e-10 relative frequency difference. The lmax=90 command is not evidence
+for the old continuum: its calling script comments out execution; -3..108
+numerically reproduces the old file. Through r<=0.5, new frequencies differ
+by at most 4.27e-8%; all ten inner crossings and rejection reasons remain,
+with maximum radial shift 7.24e-11. A diagnostic run changes no classifications
+among all 129 n=9 modes. Appreciable continuum shifts occur at the extreme
+edge. All ten original datcon files and all mode bytes/membership were
+hash-verified unchanged. New datcon9, ten-mode plots/viewer manifests, controls,
+source/input snapshots and measurements are in
+`research_archive/e205057_n9_continuum_20261130/`. The smooth crossing behavior
+remains unexplained; this range check supplies no damping or final physical
+verdict. No publication, manual override, production selection or HDF5 update.
+See the [follow-up audit](../audits/e205057_n9_20261130/README.md).
+
+November 30 initial audit: audited Nikolai's missing-GOOD examples for
+`nstxuE205057A01t030/N9`. A fresh production-v13 run reproduces all 129
+installed rows and input fingerprints: 20 continuum-window rejections,
+five axis-spike and five signed-spike rejections, 99 EAE-routed files, zero
+GOOD. The requested 1277–1799 filename interval has ten crossing-rejected
+TAE candidates and 17 EAE-routed files. Signed-mode/continuum plots cover all
+27, with a four-example comparison and viewer manifests. The 1277, 1301,
+and 1549 rejections have appreciable crossing-window amplitude under the
+supplied continuum; 1799 is routed EAE-like with only 0.3509% of energy below
+the upper TAE boundary. Continuum alignment remains unverified: saved modes
+have 150 harmonics, the available continuum command requests lmax=90, and
+no usable frequency-associated singularity logs remain. These facts do not
+prove a mismatch. Inner continuum preprocessing is unchanged and did not
+create the decisive crossings. No classification or input changes were made.
+The authorized continuum follow-up is recorded above. See the
+[audit and viewing instructions](../audits/e205057_n9_20261130/README.md);
+generated artifacts are in `outputs/review_e205057_n9_20261130/`.
 
 November 18: the CSV viewer now uses the shared repository import bootstrap,
 so direct execution no longer needs `PYTHONPATH`. Flux setup documentation
