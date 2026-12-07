@@ -1,0 +1,41 @@
+{
+  "cases": 200,
+  "populated_cases": 199,
+  "case_flags": {
+    "no_current_candidate_found_by_screen": 104,
+    "local_smooth_with_other_structure": 46,
+    "candidate_needs_further_review": 21,
+    "smooth_example_seen": 27,
+    "known_invalid_input": 1,
+    "no_mode_data": 1
+  },
+  "current_candidate_modes": 970,
+  "current_candidate_cases": 94,
+  "checked_candidate_modes": 977,
+  "candidate_verification": {
+    "matching_saved_inputs": 721,
+    "exact_mode_replay": 227,
+    "representative_replay": 29
+  },
+  "reviewed_modes": 111,
+  "reviewed_cases": 96,
+  "visual_categories": {
+    "other_structure": 5,
+    "smooth_example": 30,
+    "crossing_spike_or_kink": 22,
+    "borderline": 6,
+    "local_smooth_other_structure": 46,
+    "no_current_rejection": 2
+  },
+  "smooth_case_q_cohorts": {
+    "weak_or_complex": 13,
+    "reversed": 13,
+    "monotonic": 1
+  },
+  "target_source_hashes_checked_unchanged": 641,
+  "target_current_crossings_match": true,
+  "reviewed_fingerprints_rechecked": true,
+  "source_datcon_changes": "none",
+  "production_changes": "none",
+  "scope": "TAE/mixed candidate search from saved/current frozen-rule outputs; every proposed candidate checked on current paired inputs. No exhaustive negative morphology claim."
+}

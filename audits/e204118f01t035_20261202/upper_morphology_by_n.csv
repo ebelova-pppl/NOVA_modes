@@ -1,0 +1,11 @@
+n,tae_mixed_modes,with_upper_crossing,crossing_only_modes,crossing_only_smooth_inner,smooth_inner,weak_smooth_inner,nearby_small_kink,repeated_inner_lobes,inner_grid_packet,localized_inner_spike,no_upper_crossing,outer_spikes,nearby_edge_packet
+1,0,0,0,0,0,0,0,0,0,0,0,0,0
+2,1,1,0,0,0,0,0,0,1,0,0,0,0
+3,4,4,0,0,0,0,0,0,3,1,0,1,0
+4,7,3,2,1,2,0,1,0,0,0,4,0,0
+5,6,5,2,1,1,0,1,1,2,0,1,0,0
+6,4,4,2,2,2,0,0,2,0,0,0,0,0
+7,8,4,0,0,0,1,0,3,0,0,4,1,0
+8,9,9,5,4,6,1,0,1,1,0,0,1,1
+9,11,11,10,9,9,1,0,1,0,0,0,1,0
+10,15,13,8,7,7,2,0,3,1,0,2,2,0

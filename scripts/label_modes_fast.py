@@ -502,6 +502,8 @@ def run_adjudication(args: argparse.Namespace, parser: argparse.ArgumentParser) 
     print(f"Classification CSV: {Path(args.mode_list).expanduser()}")
     print(f"Override CSV:      {output}")
     print(f"Reviewer:          {reviewer}")
+    if args.good_reason:
+        print(f"GOOD reason:       {args.good_reason}")
     print(
         f"Eligible {len(candidates)}; already reviewed with matching inputs "
         f"{len(candidates) - len(pending)}; remaining {len(pending)}"
@@ -571,7 +573,8 @@ def run_adjudication(args: argparse.Namespace, parser: argparse.ArgumentParser) 
         )
         ax1.set_xlim(float(r[0]), float(r[-1]))
         ax1.set_title(
-            f"{mode_key}  n={ntor}  omega={omega:.4g}  gamma_d={gamma_d:.3g}\n"
+            f"[{index + 1}/{len(pending)}] {mode_key}  n={ntor}  "
+            f"omega={omega:.4g}  gamma_d={gamma_d:.3g}\n"
             f"preliminary={row['rule_decision']}  [g/b/r, u=undo, q=quit]"
         )
         ax_continuum.set_axis_on()
@@ -626,7 +629,13 @@ def run_adjudication(args: argparse.Namespace, parser: argparse.ArgumentParser) 
             print("Unrecognized key. Use g/b/r/u/q.")
             continue
 
-        manual_reason = input("Manual reason (required): ").strip()
+        # A shared GOOD reason supports a reviewed exception cohort while BAD
+        # and REVIEW decisions still record their individual morphology evidence.
+        manual_reason = (
+            args.good_reason
+            if key == "g" and args.good_reason
+            else input("Manual reason (required): ").strip()
+        )
         if not manual_reason:
             print("manual_reason must be nonempty; decision was not saved.")
             continue
@@ -660,7 +669,7 @@ def run_adjudication(args: argparse.Namespace, parser: argparse.ArgumentParser) 
     plt.ioff()
     print(f"Wrote structured manual overrides: {output}")
     print(
-        "Rerun scripts/sort_shot_rules.py with --manual_overrides to rebuild "
+        "Rerun scripts/sort_shot_mixed.py --method rules with --manual_overrides to rebuild "
         "final lists, duplicate outputs, and summaries."
     )
 
@@ -714,6 +723,14 @@ def main():
         help="Reviewer identifier required by --adjudication",
     )
     parser.add_argument(
+        "--good-reason",
+        help=(
+            "Use this nonempty reason for each explicit g/GOOD decision instead "
+            "of prompting again. Requires --adjudication; BAD and REVIEW still "
+            "prompt for a reason. Example: SUSPICIOUS_SMOOTH_CROSSING."
+        ),
+    )
+    parser.add_argument(
         "--allow-n-file-match",
         action="store_true",
         help=(
@@ -762,6 +779,12 @@ def main():
     args = parser.parse_args()
     if args.max_harmonics is not None and args.max_harmonics <= 0:
         parser.error("--max-harmonics must be a positive integer")
+    if args.good_reason is not None:
+        if not args.adjudication:
+            parser.error("--good-reason requires --adjudication")
+        args.good_reason = args.good_reason.strip()
+        if not args.good_reason:
+            parser.error("--good-reason must be nonempty")
     if args.adjudication:
         run_adjudication(args, parser)
         return

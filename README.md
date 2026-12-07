@@ -121,7 +121,7 @@ select `--method rf-cnn` and supply both model checkpoints. See
 | Set up Flux or Perlmutter; use CPU/GPU helpers | [Platform environments](docs/platforms.md) |
 | Find a script, gate definition, or experiment command | [Script reference and task index](scripts/README.md) |
 | Identify a frozen rules configuration | [Rules configurations](configs/rules/README.md) |
-| Share the common accepted-mode list | [12-column catalog](catalogs/README.md) and [CSV](catalogs/accepted_modes.csv) |
+| Share the common accepted-mode list | [13-column catalog with acceptance flags](catalogs/README.md) and [CSV](catalogs/accepted_modes.csv) |
 | Locate equilibrium inputs for the NOVA surrogate | [Surrogate input source map](docs/surrogate_input_sources.md) |
 | Export the scalar/continuum/mode surrogate dataset | [HDF5 schema and usage](docs/surrogate_hdf5.md) |
 | Use or retrain RF/CNN models | [Model inventory](models/README.md) and [training instructions](scripts/README.md#cnn-model-scripts) |

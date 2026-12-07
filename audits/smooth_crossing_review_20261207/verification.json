@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-07",
+  "modes": 459,
+  "cases": 56,
+  "routing": {
+    "tae_like": 441,
+    "mixed": 18
+  },
+  "ntor_counts": {
+    "1": 12,
+    "4": 38,
+    "8": 81,
+    "10": 63,
+    "3": 16,
+    "5": 43,
+    "6": 48,
+    "7": 61,
+    "9": 88,
+    "2": 9
+  },
+  "candidates_sha256": "e4f33f28e4665ac78bca1997eff886c375f0b0ffddbd95cb731e3e040344ef37",
+  "all_current_input_fingerprints_match": true,
+  "all_modes_and_continua_load": true,
+  "all_modes_fail_only_BAD_CONT_CROSS_WINDOW": true,
+  "all_rejecting_crossings_upper_core_K_lt_0p1": true,
+  "all_resolution_201": true,
+  "invalid_input_exclusions_checked": true,
+  "input_fingerprints_rechecked": true,
+  "source_hashes_unchanged": true,
+  "label_status": "pending_user_review",
+  "acceptance_flag": "SUSPICIOUS_SMOOTH_CROSSING",
+  "physical_labels_created": 0,
+  "production_changes": "none",
+  "labeler_manifest_selection_count": 459,
+  "headless_labeler_smoke": "loaded first real mode and quit; no decisions",
+  "focused_tests_passed": 4,
+  "labeler_sha256": "dc8d0f978f9a1a9c365abb82704864b3f42421277262c128b17aeac4fcf75fd9"
+}

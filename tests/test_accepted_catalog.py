@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from build_accepted_catalog import FIELDS, build_catalog, compact_row, read_reviews
+from build_accepted_catalog import FIELDS, SMOOTH_CROSSING_FLAG, build_catalog, compact_row, read_reviews
 from input_validity import FIELDS as REGISTRY_FIELDS, InputValidityRegistry
 from tae_rule_io import write_dict_csv
 
@@ -37,7 +37,8 @@ class AcceptedCatalogTests(unittest.TestCase):
     def test_preliminary_review_is_exported_as_final_good_with_legacy_blanks(self):
         row = self.compact()
         self.assertEqual(set(row), set(FIELDS))
-        self.assertEqual(len(row), 12)
+        self.assertEqual(len(row), 13)
+        self.assertEqual(row["acceptance_flag"], "")
         self.assertEqual(row["path"], KEY)
         self.assertEqual(row["final_decision"], "GOOD")
         self.assertEqual(row["review_status"], "unknown")
@@ -60,6 +61,13 @@ class AcceptedCatalogTests(unittest.TestCase):
         self.assertEqual(result["manual_override"], "yes")
         self.assertEqual(result["overall_rule_severity"], "1.42")
         self.assertEqual(result["review_status"], "reviewed")
+
+    def test_suspicious_flag_requires_an_applied_manual_acceptance(self):
+        row = sample()
+        row["manual_reason"] = SMOOTH_CROSSING_FLAG + ": visually accepted"
+        self.assertEqual(self.compact(row)["acceptance_flag"], "")
+        row.update(manual_decision="GOOD", override_status="APPLIED", decision_source="manual_override")
+        self.assertEqual(self.compact(row)["acceptance_flag"], SMOOTH_CROSSING_FLAG)
 
     def test_rejects_nonselected_bad_inconsistent_or_nonfinite_rows(self):
         for change in ({"selected_final": "False"}, {"final_decision": "BAD"},
@@ -126,6 +134,95 @@ class AcceptedCatalogTests(unittest.TestCase):
             write_dict_csv(output / "shot_summary_wide.csv", SUMMARY.keys(), [{**SUMMARY, "n_final_good": "2"}])
             with self.assertRaisesRegex(ValueError, "Duplicate selected mode"):
                 build_catalog(*args)
+
+
+class CatalogAdditionTests(unittest.TestCase):
+    def prepare(self, root):
+        directory = root / "sort" / SHOT
+        directory.mkdir(parents=True)
+        inventory = [dict(shot=SHOT, status="training", active_training_shot="yes", post_training_checked="no")]
+        write_dict_csv(root / "inventory.csv", inventory[0].keys(), inventory)
+        write_dict_csv(root / "reviews.csv", ("path", "decision_column", "shot", "reviewer"), [])
+        write_dict_csv(root / "invalid.csv", REGISTRY_FIELDS, [])
+        write_dict_csv(directory / "shot_summary_wide.csv", SUMMARY.keys(), [SUMMARY])
+        base = sample()
+        write_dict_csv(directory / "good_tae_final.csv", base.keys(), [base])
+        self.additions = []
+        self.decisions = []
+        for key in (KEY, SHOT + "/N4/egn04w.new"):
+            row = sample()
+            row.update(path=key, mode_key=key, rule_decision="BAD", manual_decision="GOOD",
+                       override_status="APPLIED", decision_source="manual_override",
+                       rule_configuration_name=SUMMARY["rule_configuration_name"],
+                       rule_configuration_sha256="c" * 64,
+                       manual_reason=SMOOTH_CROSSING_FLAG + ": inspected", reviewer="Elena",
+                       adjudication_timestamp="2026-12-07T21:00:00Z",
+                       acceptance_flag=SMOOTH_CROSSING_FLAG,
+                       selection_policy="manual_review_addition_v1")
+            self.additions.append(row)
+            self.decisions.append({k: row[k] for k in ("mode_key", "input_fingerprint", "manual_decision",
+                                                      "manual_reason", "reviewer", "adjudication_timestamp")})
+        self.root = root
+        self.write_sources()
+        specs = [dict(path=str(root / "additions.csv"), review_path=str(root / "decisions.csv"),
+                      acceptance_flag=SMOOTH_CROSSING_FLAG)]
+        write_dict_csv(root / "addition_sources.csv", specs[0].keys(), specs)
+        self.args = (root / "sort", root / "inventory.csv", root / "reviews.csv", root / "invalid.csv")
+
+    def write_sources(self):
+        write_dict_csv(self.root / "additions.csv", self.additions[0].keys(), self.additions)
+        write_dict_csv(self.root / "decisions.csv", self.decisions[0].keys(), self.decisions)
+
+    def build(self):
+        return build_catalog(*self.args, additions_config=self.root / "addition_sources.csv")
+
+    def test_additions_and_existing_key_update_preserve_flags_and_provenance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.prepare(Path(directory))
+            rows, meta = self.build()
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(meta["base_selected_modes"], 1)
+            self.assertEqual(meta["updated_mode_keys"], [KEY])
+            self.assertEqual(meta["added_mode_keys"], [SHOT + "/N4/egn04w.new"])
+            self.assertTrue(all(r["acceptance_flag"] == SMOOTH_CROSSING_FLAG for r in rows))
+            self.assertTrue(all(r["manual_override"] == "yes" and r["review_status"] == "reviewed" for r in rows))
+            self.assertEqual(meta["schema"], "accepted-mode-catalog-v2")
+            receipt = meta["catalog_addition_sources"][0]
+            self.assertEqual(receipt["accepted_modes"], 2)
+            self.assertEqual(len(receipt["sha256"]), 2)
+
+    def test_additions_cannot_change_human_decision_fingerprint_or_flag(self):
+        for change in ({"manual_decision": "BAD"}, {"input_fingerprint": "b" * 64},
+                       {"acceptance_flag": ""}, {"manual_reason": "different reason"},
+                       {"gap_region": "eae_like"}, {"rule_decision": "INVALID"},
+                       {"selected_final": "False"}, {"selection_policy": "automatic"}):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as directory:
+                self.prepare(Path(directory))
+                self.additions[0].update(change)
+                self.write_sources()
+                with self.assertRaises(ValueError):
+                    self.build()
+
+    def test_incomplete_or_duplicate_additions_are_rejected(self):
+        for duplicate in (False, True):
+            with self.subTest(duplicate=duplicate), tempfile.TemporaryDirectory() as directory:
+                self.prepare(Path(directory))
+                if duplicate:
+                    self.additions.append(dict(self.additions[0]))
+                else:
+                    self.additions.pop()
+                self.write_sources()
+                with self.assertRaises(ValueError):
+                    self.build()
+
+    def test_rejection_of_an_existing_base_selection_is_not_ignored(self):
+        with tempfile.TemporaryDirectory() as directory:
+            self.prepare(Path(directory))
+            self.decisions[0]["manual_decision"] = "BAD"
+            self.additions.pop(0)
+            self.write_sources()
+            with self.assertRaisesRegex(ValueError, "rejects an existing selected mode"):
+                self.build()
 
 
 if __name__ == "__main__":

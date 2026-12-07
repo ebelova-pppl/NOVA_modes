@@ -1,0 +1,2 @@
+path,review_path,acceptance_flag
+audits/smooth_crossing_review_20261207/accepted_tae_modes.csv,audits/smooth_crossing_review_20261207/manual_overrides.csv,SUSPICIOUS_SMOOTH_CROSSING

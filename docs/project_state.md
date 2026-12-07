@@ -1,12 +1,160 @@
 # NOVA mode classifier: current project state
 
-Updated December 2, 2026. Selection counts below retain their October 10/26/29
+Updated December 7, 2026. Selection counts below retain their October 10/26/29
 snapshot dates; November 16–17 checks NOVA-C density outputs and implements
 the surrogate HDF5 export and continuum restoration using the confirmed NOVA density prescription. The complete
 prior chronology is preserved locally and in Git history as described in
 [research records and recovery](research_archive.md).
 
 ## Purpose and current workflow
+
+December 7 NOVA-C supplement prepared for Nikolai's per-shot CSV workflow:
+`outputs/novac_additions_20261207/` preserves `<shot>/good_tae_final.csv` under
+a separate root, with 380 new modes in 50 cases (366 in 45 E cases; 14 in five
+G cases). The one already-selected reviewed mode is a separate flag update.
+Original lists remain unchanged. All 50 full files pass the reference compactor;
+supplied compact files retain its fourteen columns plus final acceptance and
+the suspicious flag. The original compactor drops those two fields, so the
+flagged master list must accompany its output. A filter on preliminary rule
+GOOD would incorrectly discard these manual GOOD modes. Raw fingerprints,
+baseline exclusion, compact values, and the shareable tar archive are verified.
+See the [handoff and retained task lists](../audits/smooth_crossing_review_20261207/README.md#nova-c-supplementary-input-lists).
+No NOVA-C jobs were submitted; completion logs were not available.
+
+December 7 human smooth-crossing review completed and incorporated: Elena's
+459 decisions are 381 GOOD and 78 BAD, no missing/REVIEW rows. All current paired
+fingerprints match; shared override application reports 459 applied with zero
+stale/ambiguous/ineligible/unmatched. The accepted 373 TAE-like/eight mixed
+modes span 50 cases. The common catalog now has 9,323 modes: 380 additions to
+the 8,943 installed baseline, plus one previously accepted key now flagged.
+All original twelve fields of all 8,943 prior entries remain unchanged.
+Exactly 381 entries carry `acceptance_flag=SUSPICIOUS_SMOOTH_CROSSING` in the
+new 13-column/v2 schema. The original human decisions and detailed accepted
+source are retained in the [review package](../audits/smooth_crossing_review_20261207/README.md)
+and registered separately for membership and review provenance. Ordinary catalog
+regeneration preserves them. No new clustering was performed; per-shot sorter
+outputs, raw inputs/datcon, and training labels remain unchanged. Thirteen
+catalog tests and full membership/flag/hash checks pass. The published v5 HDF5
+handoff remains unchanged; its exporter still requires installed-selection
+equality and needs explicit addition/flag support for a future updated handoff.
+
+December 7 user review preparation: the user requests acceptance of manually
+approved smooth-crossing modes with `SUSPICIOUS_SMOOTH_CROSSING` retained.
+Exported the 459 strict candidates (56 cases; 441 TAE-like, 18 mixed) into the
+[manual review package](../audits/smooth_crossing_review_20261207/README.md).
+Every live paired fingerprint matches; all modes/continua load, all grids are
+201 points, and saved current gates reject only BAD_CONT_CROSS_WINDOW. The
+existing multi-shot adjudication labeler now accepts `--good-reason` so each
+explicit g saves the common suspicious-crossing reason; b/r still prompt.
+Four focused tests verify reasons, cross-shot identity, undo, resume, stale
+inputs, validation, and the prior scope default. At preparation time, human
+decisions were pending and the compact catalog still had twelve columns.
+The completed review and flagged catalog update are recorded above. The user's
+acceptance instruction does not approve unreviewed modes or authorize
+transferring these decisions into the separate training labels.
+
+December 7 candidate-list clarification: the 977 proposals are not confirmed
+smooth modes. The December 2 recheck retains 970 (884 TAE-like, 86 mixed):
+681 reject only on the crossing-window gate and 289 also fail other gates.
+The registry's visual table covers 97 proposals, including 28 clear examples;
+its other 14 targeted modes include two additional clear examples. Prior human
+labels exist for a subset, but the registry assigned no new human labels or
+overrides. Exact tier counts and label-provenance qualifications are in the
+[registry clarification](../audits/smooth_crossing_inventory_20261202/README.md#candidate-list-clarification-december-7).
+
+December 7 smooth-crossing beta comparison: freshly checked all 199 populated
+equilibria. Excluding the invalid R06 case and the truncated E55 equilibrium
+summary leaves 197 global-beta cases. The 27 clear smooth-example cases have
+median `2 mu0 <p>/<B^2>` of 2.247%, versus 1.781% in the remaining 170;
+the distributions overlap substantially. Q62/A01/F01 are 10.578/3.368/3.964%,
+but M03/A02 are only 0.932/1.263%, and the 5510/8784/9044 spiky controls
+span 0.870–3.234%. Restricted q-profile/E-case comparisons and reference-field
+pressure beta at r=0.2–0.4 retain a tendency, not a separation. Remaining cases
+are not proven negatives; repeated times/runs are not independent discharges.
+NetCDF's placeholder Beta was excluded. All mapped copies and prior axis-beta
+values match; 999 input/script hashes are unchanged. The rotating 204202
+case has a 2.715% printed/mapped central-pressure difference; excluding it or
+all five rotating cases preserves the conclusion. The
+[comparison and numerical evidence](../audits/smooth_crossing_inventory_20261202/beta_comparison_20261207.md)
+record definitions, limitations, and figures. No inputs or classifications
+changed; the physical cause and superNOVA comparison remain open.
+
+December 2 F01 crossing-morphology follow-up: completed inspection of all
+65 TAE/mixed modes (19 added to the earlier 46). Among the 29 modes rejected
+only by the crossing-window gate, 24 have smooth appreciable inner crossings,
+two have small nearby kinks, and three reject at outer crossings. F01 is
+not uniformly smooth: N3/1026E+02 has a localized signed spike at native
+r=0.540 beside an upper crossing at 0.543300; N8/1025E+02 combines a smooth
+crossing at 0.627685 with sharp outer crossings at 0.799–0.824. N9/9599 and
+N10/9560 provide outer rough-crossing examples that pass the other gates.
+Rapid repeated lobes are recorded separately from isolated spikes. The
+[all-n comparison](../audits/e204118f01t035_20261202/upper_crossings_by_n.md)
+contains per-n counts, all 65 observations, and contrast/counterexample
+viewers. All current fingerprints and 696 unchanged source hashes verified;
+612 EAE-routed modes remain outside the visual scope. No inputs or labels changed.
+
+December 2 smooth-crossing registry: E204669M03t020 and E205072A02t034
+have reversed q, with minima at r=0.445 and 0.680. M03/N7/2634 and
+A02/N4/3434 show smooth upper crossings and fail only BAD_CONT_CROSS_WINDOW;
+the other enabled gates, including edge gates, pass. All 16 targeted
+TAE/mixed modes were inspected; A02/N4 includes both smooth and spiky
+crossing examples. Fresh full-shot replays reproduce all 206/405 installed
+decisions. A broader numerical search proposed 977 modes, all verified on
+current paired inputs (256 exact-mode replays); 970 remain candidates in
+94 cases. Inspection of 111 modes in 96 cases gives 27 clear-example case
+flags, 46 locally smooth cases with other rough structure, and 21 candidates
+needing further review. The 200-entry registry retains input-coverage limits:
+stale noncandidates, EAE routing, and numerical search thresholds prevent an
+exhaustive absence claim. E205052A01t022/N9/1506 is a strictly monotonic-q
+counterexample: smooth crossing r=0.276345, A=0.760, K=0.00729, dq/dpsi_N=+2.048,
+only the crossing-window gate fires. Reversed q is not necessary for this
+observed morphology. M03 also has an inner off-axis density bump despite
+rho(psi_N=0.5)/rho(0)<1; A02 density decreases outward. The
+[registry, observations, and viewers](../audits/smooth_crossing_inventory_20261202/README.md)
+retain compact evidence; plots/replays are in the corresponding local archive.
+All 641 target source hashes are unchanged; no datcon, rule, label, or
+installed-output changes. Physical cause and superNOVA comparisons remain open.
+
+December 2 q-shear follow-up: user confirms all 13 F01 shortlist modes look
+good apart from their upper crossings; saved a fingerprinted observation,
+without production overrides. Fresh equilibrium comparison covers 199 of
+200 inventory entries (unpopulated nstxu_202806 excluded), including 69
+off-axis q minima and 49 pronounced reversed-q cases. Q62/A01/F01 q minima
+are at r=0.300/0.565/0.580. At the reviewed smooth crossings, dq/dpsi_N is
+-7.81..-1.13 / -5.85..-3.74 / -7.06..-3.07, respectively: appreciable negative
+shear, not a shared near-zero-shear region. Matched-radius magnitudes are
+typically above other reversed-q cases; the 5510/8784/9044 spike references
+have smaller magnitudes. Four derivative estimates preserve every sign and
+agree within 5.26% maximum spread. A01/F01 also have the two highest NOVA
+iden=4 rho(psi_N=0.5)/rho(0) ratios (1.156/1.134), unlike Q62 (0.661);
+this is a profile distinction, not a common causal explanation. All 37
+mode fingerprints and 57 crossing positions verified; all 852 source hashes
+unchanged. The [shear audit](../audits/e204118f01t035_20261202/shear_comparison.md)
+retains measurements and scope; plots are in
+`research_archive/shear_comparison_20261202/`. The physical cause and the
+Q62/A01 superNOVA comparison remain pending; no rules or selections changed.
+
+December 2 E204118F01t035 expanded review: fresh frozen-v13 canonical sorting
+reproduces all 677 installed decisions: 62 TAE-like + 3 mixed, 612 EAE-like;
+64 TAE-side BAD and one GOOD (N8/4937). N8 has seven primary crossing rejects,
+one grid-spike reject and one GOOD; all eleven N9 TAE modes have primary
+BAD_CONT_CROSS_WINDOW. Visually inspected all 44 primary crossing rejects
+across n, plus the other two N8 TAE modes. Nikolai's N9/5345 and /6213 show
+smooth upper crossings, pass every other enabled gate, and satisfy K<0.1;
+they reject because crossing amplitudes exceed the exception's strict 0.2
+limit. Four N8 and nine N9 modes are retained as smooth-crossing examples,
+without physical relabeling. Other rejected modes have rapid radial lobes or
+jagged outer structures. This extends the November 30 two-mode preview.
+The case has q_min=2.68667 at r=sqrt(psi_N)=0.580, outside the named N9
+crossings at r=0.309–0.376; the physical cause remains unresolved.
+Current N1/N2 input fingerprints differ from installed records (69 modes),
+but the fresh decisions still agree; all N3..10 inputs match. All 696 source
+hashes, including ten datcon files, remain unchanged, and raw/processed local
+continuum samples agree at crossings. No continuum recalculation or rule,
+label, override or installed-output changes. The [audit and viewer lists](../audits/e204118f01t035_20261202/README.md)
+record per-mode observations; local plots and replay are in
+`research_archive/e204118f01t035_review_20261202/`. Q62/A01 superNOVA results
+are still pending.
 
 December 2 Q62 n=5..6 review retrieval: the archived human review contains
 13 n=5 and 36 n=6 modes. Added path-only viewer lists under

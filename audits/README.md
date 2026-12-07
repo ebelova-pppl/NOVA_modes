@@ -15,6 +15,9 @@ The explicit allowlist is in `.gitignore`.
 | [Four-shot review](released4_manual_review_20261007/README.md) | Accepted TAEs and the N75 manual correction |
 | [Five-mode diagnostic](nstxu_204202_five_mode_review_20261025/README.md) | Explicit non-blind diagnostic evidence used by the catalog |
 | [N1 input alignment](n1_training_alignment_20260910/README.md) | Exclusion evidence, suspended labels, and tested alignment utility |
+| [E204118F01t035 crossing review](e204118f01t035_20261202/README.md) | Current gate replay and non-blind signed-mode inspection, including Nikolai's n=8/n=9 examples |
+| [Smooth-crossing case registry](smooth_crossing_inventory_20261202/README.md) | M03/N7 and A02/N4 review; candidate flags including a monotonic-q counterexample; [beta comparison](smooth_crossing_inventory_20261202/beta_comparison_20261207.md) |
+| [459-mode smooth-crossing manual review](smooth_crossing_review_20261207/README.md) | Completed human review: 381 GOOD, 78 BAD; 380 catalog additions and one existing entry flagged suspicious smooth crossing |
 | [Database alignment](n1_database_alignment_20260910/README.md) | Tested database audit utility |
 | [Production v13 adoption](morphology_v13_20260913/README.md) | Compact validation, changes, and per-shot totals |
 

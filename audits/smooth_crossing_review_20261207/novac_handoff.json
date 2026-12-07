@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-07",
+  "approved_modes": 381,
+  "additional_modes": 380,
+  "additional_shots": 50,
+  "by_group": {
+    "E": {
+      "modes": 366,
+      "shots": 45
+    },
+    "G": {
+      "modes": 14,
+      "shots": 5
+    }
+  },
+  "already_selected_keys": [
+    "nstxuE203656A02t030/N9/egn09w.1023E+02"
+  ],
+  "baseline_modes": 8943,
+  "baseline_files": 198,
+  "override_audit": {
+    "supplied_rows": 381,
+    "inspected_rows": 381,
+    "applied": 381,
+    "stale": 0,
+    "ambiguous": 0,
+    "ineligible": 0,
+    "unmatched": 0,
+    "decisions_changed": 381
+  },
+  "live_mode_continuum_pairs_checked": 381,
+  "all_pairs_match_before_and_after": true,
+  "no_overlap_with_original_lists": true,
+  "full_catalog_difference_matches": true,
+  "reference_compactor_files_checked": 50,
+  "original_14_compact_fields_unchanged": true,
+  "flags_preserved_in_all_supplied_csvs": true,
+  "source_hashes_unchanged": true,
+  "completion_status": "Not checked against NOVA-C execution logs",
+  "unchanged": [
+    "original per-shot CSV files",
+    "raw modes and continua",
+    "training labels",
+    "HDF5 handoff"
+  ],
+  "package_path": "outputs/novac_additions_20261207",
+  "archive_path": "outputs/novac_additions_20261207.tar.gz",
+  "archive_sha256": "b92c4cb1e3d5730d8cf0770c5ff433b50ca3815447afe0377f9aaa8fafdbcbf4",
+  "archive_bytes": 1205390,
+  "archive_files": 106,
+  "archive_content_verified": true,
+  "retained_additional_modes_sha256": "83dd6d8dc3d4bd2e1fc248e5b0d7861ce5dc1bd31824491a5c3c0f247a7fa1b6",
+  "retained_additional_shots_sha256": "d20093e023afe0a66f276acad3752c75252ee1efe9bcfed241907cb76d1cdc5c",
+  "source_files_hashed": 379,
+  "full_verification_sha256": "3982c5c7fa8cd9874ae9bb0814fa7ce8a05abb6246f5bb8fa1219af29d155efd",
+  "checksum_manifest_sha256": "7758f6b5d3450d8a94822161ca97fcf5b16daf59b23038da3e7b653ec18f7ddc",
+  "package_builder": "research_archive/smooth_crossing_review_20261207/package_novac_additions.py",
+  "package_builder_sha256": "ceb95dd71377278ebd7eb9446ba0e869798ed08c91b721a6dd1e0110a60e2bad"
+}

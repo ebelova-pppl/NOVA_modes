@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +21,7 @@ for directory in (SRC_DIR, SCRIPTS_DIR):
     if str(directory) not in sys.path:
         sys.path.insert(0, str(directory))
 
+import label_modes_fast as labeler  # noqa: E402
 from label_modes_fast import adjudication_candidate_rows  # noqa: E402
 from make_tae_like_list import (  # noqa: E402
     classify_gap_region,
@@ -4203,6 +4205,85 @@ class WorkflowOutputTests(unittest.TestCase):
         self.assertEqual(
             sorted(row["rule_decision"] for row in all_rows), ["BAD", "GOOD", "REVIEW"]
         )
+
+    def test_adjudication_good_reason_multishot_undo_and_resume(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            rows = []
+            # Identical filenames in different shots must remain distinct.
+            for shot_name in ("shot_a", "shot_b", "shot_c"):
+                mode = root / shot_name / "N1" / "egn01w.same"
+                write_mode(mode, omega=1.0, ntor=1)
+                continuum = mode.parent / "datcon1"
+                write_datcon(continuum)
+                row = dict.fromkeys(RULE_OUTPUT_FIELDS, "")
+                row.update(path=portable_mode_key(mode), mode_key=portable_mode_key(mode),
+                           shot=shot_name, ntor="1", omega="1.0", rule_decision="BAD",
+                           input_fingerprint=input_fingerprint(mode, continuum),
+                           processing_status="RULE_EVALUATED", gap_region="tae_like")
+                rows.append(row)
+            source, output = root / "candidates.csv", root / "overrides.csv"
+            write_dict_csv(source, RULE_OUTPUT_FIELDS, rows)
+            argv = ["label_modes_fast.py", str(root), "--data_dir", str(root),
+                    "--mode-list", str(source), "--csv_out", str(output),
+                    "--adjudication", "all", "--reviewer", "synthetic-test", "--no-rf",
+                    "--good-reason", "SUSPICIOUS_SMOOTH_CROSSING"]
+            # Undo the first GOOD, replace with BAD, then accept the second mode
+            # and leave the third REVIEW. Only BAD/REVIEW ask for reasons.
+            decisions = ["g", "u", "b", "localized spike", "g", "r", "uncertain crossing"]
+            with patch.object(sys, "argv", argv), patch("builtins.input", side_effect=decisions), \
+                    patch.object(labeler.plt, "show"), patch.object(labeler.plt, "pause"), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                labeler.main()
+            overrides = load_manual_overrides(output)
+            self.assertEqual([r["manual_decision"] for r in overrides], ["BAD", "GOOD", "REVIEW"])
+            self.assertEqual([r["manual_reason"] for r in overrides],
+                             ["localized spike", "SUSPICIOUS_SMOOTH_CROSSING", "uncertain crossing"])
+            applied, audit = apply_manual_overrides(rows, overrides)
+            self.assertEqual([r["final_decision"] for r in applied], ["BAD", "GOOD", "REVIEW"])
+            self.assertEqual(applied[1]["manual_reason"], "SUSPICIOUS_SMOOTH_CROSSING")
+            saved = output.read_bytes()
+            with patch.object(sys, "argv", argv), \
+                    patch("builtins.input", side_effect=AssertionError("resume prompted")), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                labeler.main()
+            self.assertEqual(output.read_bytes(), saved)
+
+    def test_adjudication_without_preset_prompts_and_skips_stale_inputs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            shot = make_tae_shot(root, names=("egn01w.stale", "egn01w.current"))
+            rows = []
+            for index, mode in enumerate(sorted((shot / "N1").glob("egn*"))):
+                row = dict.fromkeys(RULE_OUTPUT_FIELDS, "")
+                row.update(path=str(mode), mode_key=portable_mode_key(mode), ntor="1",
+                           omega=str(index+1), rule_decision="BAD",
+                           input_fingerprint=input_fingerprint(mode, mode.parent/"datcon1"))
+                if mode.name.endswith("stale"):
+                    row["input_fingerprint"] = "0" * 64
+                rows.append(row)
+            source, output = root / "candidates.csv", root / "overrides.csv"
+            write_dict_csv(source, RULE_OUTPUT_FIELDS, rows)
+            argv = ["label_modes_fast.py", str(root), "--mode-list", str(source),
+                    "--csv_out", str(output), "--adjudication", "all",
+                    "--reviewer", "synthetic-test", "--no-rf"]
+            with patch.object(sys, "argv", argv), \
+                    patch("builtins.input", side_effect=["g", "individual reason"]), \
+                    patch.object(labeler.plt, "show"), patch.object(labeler.plt, "pause"), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                labeler.main()
+            overrides = load_manual_overrides(output)
+            self.assertEqual(len(overrides), 1)
+            self.assertTrue(overrides[0]["mode_key"].endswith("egn01w.current"))
+            self.assertEqual(overrides[0]["manual_reason"], "individual reason")
+
+    def test_good_reason_requires_adjudication_and_nonempty_text(self):
+        for extra in (["--good-reason", "reason"],
+                      ["--adjudication", "all", "--good-reason", "   "]):
+            with self.subTest(extra=extra), patch.object(sys, "argv", ["labeler", ".", *extra]), \
+                    contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+                labeler.main()
+            self.assertEqual(error.exception.code, 2)
 
 
 class SkillStructureTests(unittest.TestCase):

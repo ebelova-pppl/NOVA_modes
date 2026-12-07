@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-07",
+  "reviewed": 459,
+  "good": 381,
+  "bad": 78,
+  "reviewed_cases": 56,
+  "accepted_cases": 50,
+  "base_selected_modes": 8943,
+  "total_unique_modes": 9323,
+  "new_mode_keys": 380,
+  "updated_mode_keys": [
+    "nstxuE203656A02t030/N9/egn09w.1023E+02"
+  ],
+  "acceptance_flag_counts": {
+    "": 8942,
+    "SUSPICIOUS_SMOOTH_CROSSING": 381
+  },
+  "exact_union_of_baseline_and_human_good": true,
+  "no_human_bad_modes_in_catalog": true,
+  "all_original_twelve_fields_unchanged": true,
+  "all_accepted_reviews_marked_manual_and_reviewed": true,
+  "current_raw_pair_validation": "459 pairs match; see review_completion.json",
+  "installed_source_receipts_unchanged": 198,
+  "prior_review_file_sha256_unchanged": 6,
+  "fingerprint_source_migrations": [
+    {
+      "before": "outputs/review_morphology_v13_20260913/training_comparison.csv",
+      "after": "catalogs/evidence/training_input_fingerprints.csv",
+      "identical_key_fingerprint_pairs": 2327
+    }
+  ],
+  "prior_review_conflicts_unchanged": 39,
+  "staged_and_final_catalog_identical": true,
+  "checks": {
+    "test_accepted_catalog": "13 tests passed"
+  },
+  "test_command": "PYTHONPATH=src:scripts:tests python -m unittest test_accepted_catalog",
+  "sha256": {
+    "catalogs/accepted_modes.csv": "7939e5599bf92763fead76c5881ec01d6b5e126cdd6e749995dd127e45734a67",
+    "catalogs/accepted_modes.metadata.json": "5bf5a4e10fc8d28936f06f67a91c169af700269e08b63fd2fce6b48dc876f0a5",
+    "catalogs/accepted_modes.review_conflicts.csv": "11cca4ee7943b11b6841815e9a43a29d33179f532370dc4275d10d7dc3a17a35",
+    "research_archive/smooth_crossing_review_20261207/before_incorporation/accepted_modes.csv": "cbb5917e4555512c0273c33b4842d1c2c9c55f61872010677c2389939dd90a31",
+    "research_archive/smooth_crossing_review_20261207/before_incorporation/accepted_modes.metadata.json": "ce47eae9b05c481e0adebae0c16ce6ae5d2fb14e2d69d5f321b4d56aff28f7f8",
+    "audits/smooth_crossing_review_20261207/manual_overrides.csv": "ac53abc5cd9ded902c02e02419f157f8291390df4f532da5fe8e3d0630271eb6",
+    "audits/smooth_crossing_review_20261207/accepted_tae_modes.csv": "a08b3acb80f6b1f4a60067155cfb8ba2f7a7cd6e9144d69dc111ddd2544a8cd5",
+    "audits/smooth_crossing_review_20261207/review_completion.json": "058a74c223ccff4100b60628c2f443a8e39dd3bba90563099fde4ee9b73aa57a",
+    "audits/smooth_crossing_review_20261207/review_summary_by_shot.csv": "a9b57e7bc2802ea352c487a182f88c181db64e702244a7e3ee482e3f3420ab50",
+    "research_archive/smooth_crossing_review_20261207/verify_catalog_update.py": "31db57c24cac27be218b4c4f7f4f0bf51991f03a98cea6e5d876df46c1995ccf"
+  },
+  "selection_policy": "Installed final GOOD membership plus registered human GOOD additions; matching keys updated once; no cross-source reclustering.",
+  "unchanged_products": [
+    "raw mode and datcon inputs",
+    "installed per-shot outputs",
+    "canonical training labels",
+    "published v5 HDF5 handoff"
+  ]
+}

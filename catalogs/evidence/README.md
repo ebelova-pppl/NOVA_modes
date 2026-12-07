@@ -11,6 +11,7 @@ was already ignored. Keeping the two required columns here makes review
 matching available in a fresh checkout. The companion metadata records both
 source and extracted checksums. No labels or accepted-mode selections changed.
 
-The existing October 26 catalog metadata retains its original source paths
-and checksums as historical provenance. Future catalog regeneration uses this
-file through [`configs/catalog_review_sources.csv`](../../configs/catalog_review_sources.csv).
+The October 26 catalog metadata retained its original source paths and
+checksums as historical provenance. The December 7 catalog update uses this
+compact file through [`configs/catalog_review_sources.csv`](../../configs/catalog_review_sources.csv)
+and verifies that all 2,327 key/fingerprint pairs match the original full audit.

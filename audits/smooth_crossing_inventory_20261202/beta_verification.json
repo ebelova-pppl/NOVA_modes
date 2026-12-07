@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-07",
+  "inventory": 200,
+  "mapped_equilibria": 199,
+  "eligible_mapped_equilibria": 198,
+  "eligible_global_beta_cases": 197,
+  "flags": {
+    "no_current_candidate_found_by_screen": 104,
+    "local_smooth_with_other_structure": 46,
+    "candidate_needs_further_review": 21,
+    "smooth_example_seen": 27,
+    "known_invalid_input": 1,
+    "no_mode_data": 1
+  },
+  "global_beta_missing": [
+    "nstxuG142301E55"
+  ],
+  "all_current_mapped_copies_agree": true,
+  "all_axis_reference_betas_match_december2": true,
+  "all_q_scalars_match_registry": true,
+  "max_av_beta_formula_relative_error": 9.963791245071185e-05,
+  "max_axis_pressure_relative_difference": 0.0271502843361755,
+  "printed_mapped_axis_pressure_difference_over_one_percent": [
+    {
+      "shot": "nstxu_204202",
+      "av_beta_formula_relative_error": 2.2910994009084362e-05,
+      "axis_pressure_relative_difference": 0.0271502843361755,
+      "q_edge_relative_difference": 9.750020293353145e-07
+    }
+  ],
+  "source_hash_count": 999,
+  "sources_unchanged": true,
+  "full_source_hash_manifest": "research_archive/smooth_crossing_beta_20261207/verification.json",
+  "full_source_hash_manifest_sha256": "3c7075f177101c3d0ab421b28dc3af35e2507ebed88b25f324b5aca0ec579b9e",
+  "retained_artifact_sha256": {
+    "beta_population.csv": "330cbfbf63c4ea83ebb88cafbc892f8142e0b5e7cb5998aa1b0c74750b677806",
+    "beta_summary.csv": "1fdd6bfd467897473579d2768a2ff11808bcafbe8781e744115a56465e721a29"
+  }
+}

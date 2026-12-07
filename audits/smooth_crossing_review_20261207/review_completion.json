@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-07",
+  "reviewed": 459,
+  "decisions": {
+    "GOOD": 381,
+    "BAD": 78
+  },
+  "reviewers": {
+    "Elena": 459
+  },
+  "accepted_cases": 50,
+  "accepted_routing": {
+    "tae_like": 373,
+    "mixed": 8
+  },
+  "override_audit": {
+    "supplied_rows": 459,
+    "inspected_rows": 459,
+    "applied": 459,
+    "stale": 0,
+    "ambiguous": 0,
+    "ineligible": 0,
+    "unmatched": 0,
+    "decisions_changed": 381
+  },
+  "all_459_current_pairs_match": true,
+  "review_csv_sha256": "ac53abc5cd9ded902c02e02419f157f8291390df4f532da5fe8e3d0630271eb6",
+  "accepted_source_sha256": "a08b3acb80f6b1f4a60067155cfb8ba2f7a7cd6e9144d69dc111ddd2544a8cd5",
+  "acceptance_flag": "SUSPICIOUS_SMOOTH_CROSSING",
+  "source_hashes_unchanged": true,
+  "original_datcon_changes": "none",
+  "per_shot_sort_output_changes": "none",
+  "training_label_changes": "none",
+  "catalog_selection_policy": "Add all explicit human GOOD decisions; preserve existing membership; no new clustering."
+}

@@ -1,0 +1,33 @@
+{
+  "tae_mixed_modes": 65,
+  "newly_inspected": 19,
+  "prior_inspections_reused": 46,
+  "all_current_fingerprints_match": true,
+  "unchanged_source_hashes": 696,
+  "inner_category_counts": {
+    "grid_packet": 8,
+    "localized_spike": 1,
+    "no_upper_crossing": 11,
+    "smooth": 27,
+    "nearby_small_kink": 2,
+    "repeated_lobes": 11,
+    "weak_smooth": 5
+  },
+  "outer_category_counts": {
+    "none": 26,
+    "weak_tail": 31,
+    "spikes_or_jagged_crossing_structure": 6,
+    "smooth_collective_edge_tail": 1,
+    "nearby_edge_packet": 1
+  },
+  "eae_modes_not_visually_reviewed": 612,
+  "display_split_r": 0.7,
+  "physical_labels_changed": false,
+  "datcon_changes": false,
+  "crossing_only_modes": 29,
+  "crossing_only_inner_categories": {
+    "smooth": 24,
+    "nearby_small_kink": 2,
+    "weak_smooth": 3
+  }
+}

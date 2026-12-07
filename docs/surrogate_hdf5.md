@@ -5,6 +5,14 @@ equilibrium scalars, normalized TAE continuum boundaries, and existing selected
 GOOD mode scalars. It does not rerun classification or change the accepted
 catalog. Requires NumPy, SciPy and h5py; no RF/CNN model or NOVA executable.
 
+December 7 catalog note: the shared accepted CSV now includes 380 additional
+human-approved smooth-crossing modes and flags 381 entries as
+`SUSPICIOUS_SMOOTH_CROSSING`. The published v5 HDF5 and its separate 9,001-mode
+release catalog are unchanged. This exporter still requires exact agreement
+with installed per-shot selections; it cannot yet export the new catalog-only
+additions. A new handoff must incorporate both the reviewed source and its
+acceptance flag, rather than silently dropping the flag or using the old counts.
+
 The user approved both `r` and `psi_N=r**2`, and reconstructed **NOVA** `iden=4`
 ion mass density for all populated cases. NOVA-C `otaep`/`outb_*` densities are
 not substituted. Two-dimensional mode amplitudes and lobe counts remain deferred.

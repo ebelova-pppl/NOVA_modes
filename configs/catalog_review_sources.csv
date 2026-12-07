@@ -5,3 +5,4 @@ audits/released14_manual_review_20261007/accepted_tae_modes.csv,final_decision,*
 audits/released4_manual_review_20261007/accepted_tae_modes.csv,final_decision,*,Elena,
 audits/nstxu_204202_five_mode_review_20261025/mode_summary.csv,production_v13_decision,*,Codex,
 training_labels/tae_like_train.csv,validity,*,Elena,catalogs/evidence/training_input_fingerprints.csv
+audits/smooth_crossing_review_20261207/manual_overrides.csv,manual_decision,*,Elena,

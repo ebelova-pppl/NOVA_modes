@@ -1460,7 +1460,7 @@ are not lost.
 
 ## `build_accepted_catalog.py`
 
-Combine installed per-shot final GOOD lists into the common **12-column**
+Combine installed per-shot final GOOD lists and registered human additions into the common **13-column**
 [accepted-mode catalog](../catalogs/README.md), with portable paths and explicit
 review status. From the repository root:
 
@@ -1470,13 +1470,19 @@ python scripts/build_accepted_catalog.py \
   --output catalogs/accepted_modes.csv
 ```
 
-The exporter preserves final-list membership and validates inventory coverage,
+The exporter preserves the installed baseline and adds explicit reviewed GOOD
+selections from `configs/catalog_addition_sources.csv`. It validates inventory coverage,
 unique mode keys, selected GOOD flags, summary counts, shot/n/configuration
 consistency and current invalid-input exclusions. It scans only direct shot
 directories. No rules, models or raw-mode preprocessing are run; Python 3.10+
 and the standard library suffice. It uses shared repository I/O/validity helpers.
 
-Columns are `path,shot,family,ntor,omega,rad_loc,rad_width,rule_config,overall_rule_severity,manual_override,final_decision,review_status`.
+Columns are `path,shot,family,ntor,omega,rad_loc,rad_width,rule_config,overall_rule_severity,manual_override,final_decision,review_status,acceptance_flag`.
+The last column retains `SUSPICIOUS_SMOOTH_CROSSING` for this explicit review
+category and is empty otherwise. Additions must exactly cover their human GOOD
+decisions with matching fingerprints, reasons, and flags. Duplicate mode keys
+across addition sources are rejected; an existing baseline key is updated once.
+The exporter does not recluster or replace the per-shot sorter outputs.
 Radius measurements and severity use four significant digits; omega retains
 source precision and units. Missing historical severity remains blank. The
 short preset appears in the catalog; full engine versions and source hashes
@@ -1494,6 +1500,11 @@ visual approval. See the catalog README for scope and the current counts.
 Successful runs update the CSV and companion files after validation, using
 atomic writes per file. `--inventory` and `--review-sources` select alternate
 metadata inputs. The exporter refuses to replace its source lists.
+`--addition-sources` selects the explicit addition registry; its default includes
+the December 7 human-reviewed smooth crossings. Metadata records both baseline
+and addition provenance under `accepted-mode-catalog-v2`. The existing HDF5
+exporter requires installed-selection equality and does not yet consume these
+catalog-only additions; the published HDF5 handoff is unchanged.
 
 ## `compact_mode_csv.py`
 
@@ -1521,6 +1532,15 @@ All rows, their order, numeric text, paths and blank values are preserved.
 `rule_decision` remains the preliminary automatic verdict; `manual_decision`
 is blank when no override was applied. The complete sorter CSV retains the
 full audit evidence.
+
+For the [December 7 NOVA-C supplement](../audits/smooth_crossing_review_20261207/README.md#nova-c-supplementary-input-lists),
+use the separate per-shot input root `outputs/novac_additions_20261207/`.
+Its 380 additions are absent from the original installed lists. The supplied
+`good_tae_final_minimal.csv` files have the fourteen fields above plus
+`final_decision` and `acceptance_flag`. Rerunning this compactor keeps only the
+fourteen fields, so retain the flagged master list or preserve the two extra
+columns in a custom reader. These modes have automatic `rule_decision=BAD`
+and manual/final `GOOD`; do not filter them on the automatic verdict.
 
 ## Extended continuum noise gate and calibration
 
@@ -2345,6 +2365,22 @@ Use `--adjudication all` only when gate-rejected BAD rows should also be
 inspected. Adjudication requires signed harmonics, `--no-rf`, and a nonempty
 manual reason for each `g`/`b`/`r` decision. It calculates a SHA-256 fingerprint
 from the current mode and corresponding `datcon#` contents.
+
+For a batch sharing the same acceptance reason, pass
+`--good-reason "SUSPICIOUS_SMOOTH_CROSSING"`. Each explicit `g` decision then
+saves that reason without a second prompt; `b` and `r` still require individual
+reasons. This option is valid only with `--adjudication` and does not prelabel
+any mode. Decisions are entered in the terminal followed by Enter. The reason
+is preserved in the standard override schema and detailed sorter outputs;
+the accepted catalog also retains the suspicious-crossing tag in its
+`acceptance_flag` field for registered reviewed additions.
+
+Adjudication can span multiple shots: use the data root as `mode_dir`, with
+`--data_dir` or `$NOVA_DATA` resolving relative manifest paths. It reads the
+manifest directly without recursively scanning that root. Existing matching
+GOOD/BAD/REVIEW records are skipped when resuming. See the
+[459-mode smooth-crossing review package](../audits/smooth_crossing_review_20261207/README.md)
+for a complete Flux command and the completed flagged-acceptance workflow.
 
 Rerun the production sorter to apply the override file reproducibly after its
 automatic survivor policy:

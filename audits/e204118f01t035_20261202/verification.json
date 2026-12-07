@@ -1,0 +1,24 @@
+{
+  "total_modes": 677,
+  "tae_side": 65,
+  "plotted": 46,
+  "same_installed_decisions": true,
+  "changed_input_count": 69,
+  "changed_input_n": [
+    1,
+    2
+  ],
+  "current_fingerprints_match": true,
+  "current_crossings_match": true,
+  "sources_unchanged": true,
+  "maximum_raw_processed_difference_at_crossings": 0.0,
+  "q0": 3.722597964510031,
+  "qmin": 2.68667069053766,
+  "r_qmin": 0.58,
+  "labels_changed": false,
+  "source_hash_count": 696,
+  "visually_inspected_modes": 46,
+  "visual_review_kind": "nonblind_morphology_diagnostic",
+  "rules_config": "configs/rules/tae_rules_production_v13.yaml",
+  "rules_sha256": "5d1319910b578d9b684a367d358d5a2304a7319218fe1571b462e9ce9d3b3919"
+}
